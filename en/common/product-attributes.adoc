@@ -4,9 +4,9 @@
 :doctype: inline
 
 // PRODUCT NAME AND VERSIONS
-:productname:       PRODUCT
-:productnameshort:  ACRONYM
-:productnumber:     X.Y
+:productname:       SUSE Private Registry
+:productnameshort:  Private Registry
+:productnumber:     1.0
 
 
 // PROJECT REPOSITORY URL

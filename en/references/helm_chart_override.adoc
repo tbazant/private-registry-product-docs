@@ -1,11 +1,25 @@
-include::../common/generic-attributes.adoc[]
-
 [#pr-helm-chart-override]
-== Overriding the {productname} {helm} chart
-
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Overriding the {productname} {helm} chart
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
 The {productname} ({productnameshort}) {helm} chart is delivered with default values.
 For guidance about using replicas, scheduling, exposure, and persistence values in a resilient deployment, see xref:pr-deployment-ha[].
 You can adjust the {helm} chart installation in one of the following ways:
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
 
 Ensure you replace `<APP_VERSION>` with your specific application version (for example, `1.2`).
 
@@ -25,7 +39,7 @@ oci://registry.suse.com/private-registry/<APP_VERSION>/private-registry-helm \
   -f suse_registry_override.yaml
 
 [#pr-helm-chart-override-examples]
-=== Examples of {sregistry} {helm} override files
+== Examples of {sregistry} {helm} override files
 .Minimal deployment with {ingress}
 [example]
 ----
@@ -87,7 +101,7 @@ redis:
 <5> The administrator password to the application.
 
 [#pr-helm-chart-override-parameters]
-=== Overriding {helm} chart parameters and values
+== Overriding {helm} chart parameters and values
 
 The following tables list all parameters with descriptions that you can use to override the default installation values.
 

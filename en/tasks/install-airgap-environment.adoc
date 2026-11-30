@@ -1,19 +1,32 @@
-include::../common/generic-attributes.adoc[]
-
 [#pr-install-airgap]
-== Installing in air-gapped environment
-
-
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Installing in air-gapped environment
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
 {productname} and Hauler provide a robust solution for managing content in disconnected environments while significantly simplifying the air-gapping workflow for {kube} distributions like {rke2a} and K3s.
+endif::[]
 
-=== {productname} and Hauler
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
 
-==== About Hauler
+== {productname} and Hauler
+
+=== About Hauler
 
 * *Hauler:* Purpose-built and lightweight, Hauler is a CLI tool that streamlines the management of content in air-gapped environments. It is engineered as a versatile utility for workflows and pipelines, allowing users to transport charts, container images, and other OCI artifacts into isolated networks without imposing a rigid workflow.
 For more information, refer to the https://docs.hauler.dev/docs/intro[Hauler documentation].
 
-==== Prerequisites
+=== Prerequisites
 
 Before beginning the air-gapped installation process, ensure you have the following in place:
 
@@ -29,7 +42,7 @@ Before beginning the air-gapped installation process, ensure you have the follow
 * For the target {productnameshort} instance, set the administrator password during installation using the `harborAdminPassword` {helm} value. You will use this password to authenticate after deployment.
 
 
-==== Configuration
+=== Configuration
 
 An easy way to move artifacts into an air-gapped environment is to use a manifest, which is a YAML file with all the artifacts you want to transfer.
 
@@ -38,7 +51,7 @@ An easy way to move artifacts into an air-gapped environment is to use a manifes
 * Flexibility: Support for multiple artifact types including {helm} charts, OCI images, and arbitrary files
 * Scalability: Easily manage large numbers of artifacts without manual configuration
 
-===== Understanding Hauler Manifest Structure
+==== Understanding Hauler manifest structure
 
 The Hauler manifest supports three main kinds of artifacts:
 
@@ -48,7 +61,7 @@ The Hauler manifest supports three main kinds of artifacts:
 
 Each section in the manifest is independent and can be organized logically based on your deployment needs.
 
-===== Example of hauler-manifest.yaml
+==== Example of hauler-manifest.yaml
 
 Before using the following example, replace the placeholders:
 
@@ -142,7 +155,7 @@ spec:
 NOTE: The manifest's `Images` kind only needs to list {productname}'s own images. {rke2a}'s own required images are already covered by the `rke2-images.linux-amd64.tar.zst` file downloaded above and are loaded separately (see the https://documentation.suse.com/cloudnative/rke2/latest/en/install/airgap.html[{rke2a} air-gap installation documentation] for the load methods and for the correct tarball to use with a non-default CNI plugin).
 The images in the {rke2a} tarball from the Prime Artifacts URL are tagged with `registry.rancher.com`, so set `system-default-registry: registry.rancher.com` in the {rke2a} `config.yaml` file before you start {rke2a}.
 
-==== Synergy: Orchestrating Hauler with {productname}
+=== Synergy: Orchestrating Hauler with {productname}
 
 To maximize the utility of both products, adopt the following integration pattern:
 
@@ -151,13 +164,13 @@ To maximize the utility of both products, adopt the following integration patter
 * *Pipeline Automation:* Treat the Hauler sync process as a CI job. Automate the retrieval of upstream artifacts and push them into a designated "incoming" project within your {productname}.
 * *Security Scanning:* Since {productname} is based on {harbor}, configure automatic vulnerability scanning on the projects where Hauler pushes content. This ensures that even in disconnected environments, your images remain secure.
 
-==== Workflow
+=== Workflow
 
-===== About Hauler Store
+==== About Hauler store
 
 The Hauler store is a local directory that acts as an intermediate storage for all artifacts collected from registries and remote sources. Think of it as a staging area where Hauler downloads and organizes all content before you transport it to the air-gapped environment. The store maintains the OCI structure, making it easy to load artifacts into your {productname} or local registries later.
 
-===== Step-by-Step Instructions
+==== Step-by-step instructions
 --
 *Prerequisites:*
 
@@ -269,7 +282,7 @@ EOF
 +
 After a successful deployment, you can configure and use {productname} as your persistent artifact registry.
 
-===== Verification and Troubleshooting
+==== Verification and troubleshooting
 
 After completing the deployment:
 

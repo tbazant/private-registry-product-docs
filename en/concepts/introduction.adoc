@@ -1,15 +1,31 @@
-include::../common/generic-attributes.adoc[]
-
 [#pr-introduction]
-== Introduction
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Introduction
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
+{productname} ({productnameshort}) is an on-premises container registry designed for {suse} customers who need a secure container registry that works well with other {suse} services and products.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
 
 [#pr-what-is-spr]
-=== What is {productname}?
+== What is {productname}?
 {productname} ({productnameshort}) is an on-premises container registry.
 {productnameshort} is designed for {suse} customers who need a container registry that works well with other {suse} services and products.
 
 [#pr-what-are-pr-benefits]
-=== What are {productname} benefits?
+== What are {productname} benefits?
 {productnameshort} is based on the {harbor} project and includes all its core features as well as added benefits. For example:
 
 * *On-premises container registry.* {productnameshort} is a locally hosted container registry with access to online {suse} registry services.
@@ -21,7 +37,7 @@ You can also deploy {productnameshort} with High Availability setup.
 * *User interface.* Besides a command-line interface, you can administer {productnameshort} via Web user interface.
 
 [#pr-how-does-pr-work]
-=== How does {productname} work?
+== How does {productname} work?
 {productnameshort} is delivered as _Open Container Initiative_ (OCI) containers and is expected to be deployed on a {kube} cluster.
 {productnameshort} consists of the following containers:
 
@@ -46,7 +62,7 @@ After successful authentication and authorization, you can configure multiple as
 * Set up the *replication* of images between {productnameshort} instances.
 
 [#pr-for-more-information]
-=== For more information
+== For more information
 Refer to the following sources to obtain more details:
 
 * The {harbor} project homepage is at https://goharbor.io/.

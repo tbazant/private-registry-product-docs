@@ -1,20 +1,13 @@
+include::../common/generic-attributes.adoc[]
+= {productname} Deployment
+
 :doctype: book
 :experimental:
 :docinfo:
 :toc: left
 
-include::../common/generic-attributes.adoc[]
-
-
-= Getting started with {productname}
-
-// Release Notes
-[preface]
-include::release_notes.adoc[]
-
-// Copyright
-[preface]
-include::../common/common_copyright_gfdl.adoc[]
+:experimental:
+:docinfo:
 
 ifdef::env-github[]
 :imagesdir: ../images/
@@ -26,44 +19,31 @@ ifdef::env-github[]
 endif::[]
 
 // Introduction
-include::introduction.adoc[]
+include::../concepts/introduction.adoc[leveloffset=+1]
 
 // Prerequisites
-include::requirements.adoc[]
+include::../references/requirements.adoc[leveloffset=+1]
 
 // Installation using Rancher UI
-include::install-using-rancher.adoc[]
+include::../tasks/install-using-rancher.adoc[leveloffset=+1]
 
 // Deployment
-include::install-using-cmdline.adoc[]
+include::../tasks/install-using-cmdline.adoc[leveloffset=+1]
 
 // Installation in air-gap environment
-include::install-airgap-environment.adoc[]
+include::../tasks/install-airgap-environment.adoc[leveloffset=+1]
 
 // Deployment HA
-include::ha-setup.adoc[]
+include::../tasks/ha-setup.adoc[leveloffset=+1]
 
-include::configure-rancher-oidc.adoc[]
-
-include::robot-accounts-application-collection.adoc[]
-
-// Migration from upstream Harbor
-include::migrating-from-upstream-harbor.adoc[]
-// Backup and restore with Velero
-include::backup-restore-velero.adoc[]
-
-//FAQ
-include::faq.adoc[]
-
-//Troubleshooting
-include::troubleshooting.adoc[]
 
 // Appendix
 [appendix]
-include::helm_chart_override.adoc[]
+include::../references/helm_chart_override.adoc[leveloffset=+1]
 
 [appendix]
-include::ha_helm_chart_example.adoc[]
+include::../references/ha_helm_chart_example.adoc[leveloffset=+1]
 
 [appendix]
 include::../common/common_license_gfdl1.2.adoc[]
+

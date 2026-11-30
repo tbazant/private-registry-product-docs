@@ -1,13 +1,27 @@
-include::../common/generic-attributes.adoc[]
-
 [#pr-install-rancher]
-== Installing {productname} using the {ranchera} UI
-
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Installing {productname} using the {ranchera} UI
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
 You can install {productname} from the {ranchera} UI by adding the {productname} OCI repository, creating a registry secret and installing the {helm} chart from the Apps catalog.
 The procedure consists of five tasks: create a namespace, add the repository, create the secrets, install the chart and verify the deployment.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
 
 [#pr-install-rancher-requirements]
-=== What requirements must I meet?
+== What requirements must I meet?
 
 * A running supported {kube} cluster that {ranchera} manages.
 For details, see link:https://documentation.suse.com/cloudnative/rancher-manager/latest/en/installation-and-upgrade/requirements/requirements.html[{ranchera} installation requirements].
@@ -17,7 +31,7 @@ For details, see xref:pr-deployment-kube-secrets[].
 * Optional: a TLS certificate and private key for the FQDN.
 
 [#pr-install-rancher-namespace]
-=== Creating a namespace
+== Creating a namespace
 
 . Log in to {ranchera}.
 . Click menu:☰[] and select menu:Cluster Management[].
@@ -27,7 +41,7 @@ For details, see xref:pr-deployment-kube-secrets[].
 . Enter `suse-registry` as the name and click btn:[Create].
 
 [#pr-install-rancher-repository]
-=== Adding the {productname} repository
+== Adding the {productname} repository
 
 . In the cluster view, select menu:Apps[Repositories] and click btn:[Add Repository].
 . Select btn:[OCI Repository] as the target.
@@ -41,7 +55,7 @@ For details, see xref:pr-deployment-kube-secrets[].
 image::spr-rancher-add-repo.png[A screenshot showing how to add a {productname} repository to {ranchera}, width=100%]
 
 [#pr-install-rancher-secrets]
-=== Creating the registry and TLS secrets
+== Creating the registry and TLS secrets
 
 The cluster needs a secret to pull the {productnameshort} images from `registry.suse.com`.
 
@@ -57,7 +71,7 @@ The chart expects this secret name by default.
 image::spr-rancher-add-secrets.png[A screenshot showing how to add {productname} secrets to {ranchera}, width=100%]
 
 [#pr-install-rancher-chart]
-=== Installing the {helm} chart
+== Installing the {helm} chart
 
 . Select menu:Apps[Charts].
 . Search for `suse-private-registry`. If the chart is missing, select menu:Apps[Repositories], select the repository and click btn:[Refresh].
@@ -75,7 +89,7 @@ NOTE: The catalog can show two entries. Select `suse-private-registry`, which ha
 image::spr-rancher-install.png[A screenshot showing the installation screen of {productname} in {ranchera}, width=100%]
 
 [#pr-install-rancher-configure]
-=== How do I configure {productnameshort} during the installation?
+== How do I configure {productnameshort} during the installation?
 
 The *Values* step of the installation wizard offers two ways to configure the chart: a guided form and a YAML editor.
 Both change the same values, and you can switch between them at any time.
@@ -134,7 +148,7 @@ Change it after the first login.
 ====
 
 [#pr-install-rancher-verify]
-=== How do I verify the installation?
+== How do I verify the installation?
 
 . Select menu:Apps[Installed Apps] and check that the release status is `Deployed`.
 +
@@ -147,23 +161,9 @@ image::spr-rancher-installed.png[A screenshot showing the deployed release in In
 If you did not set a password, read it from the `HARBOR_ADMIN_PASSWORD` key of the `spr-harbor-core` secret in menu:Storage[Secrets].
 
 [#pr-install-rancher-upgrade]
-=== Upgrading {productnameshort} using the {ranchera} UI
+== Upgrading {productnameshort} using the {ranchera} UI
 
 . Select menu:Apps[Installed Apps].
 . Click menu:⋮[] for the release and select btn:[Edit / Change Version].
 . Select the new chart version and review the values.
 . Click btn:[Upgrade].
-
-[#pr-install-rancher-troubleshooting]
-=== What if the installation fails?
-
-The chart does not appear in the catalog::
-Check that the repository state is `Active`. Verify the {scca} credentials and refresh the repository.
-
-Pods show `ImagePullBackOff`::
-Check that the `suse-registry` secret exists in the release namespace and has valid credentials.
-
-The portal is not reachable::
-Check that `externalURL` and `expose.ingress.hosts.core` match the FQDN, and that the FQDN resolves to your {ingress} controller.
-
-For more problems, see xref:pr-troubleshooting[].

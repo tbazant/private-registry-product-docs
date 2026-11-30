@@ -1,19 +1,33 @@
-include::../common/generic-attributes.adoc[]
-
 [#pr-deployment-ha]
-== {ha} setup
-
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= {ha} setup
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
 You can use {helm} to deploy the highly available (HA) {productnameshort} on a {kube} cluster.
 An HA deployment reduces interruptions when a pod or worker node becomes unavailable.
 It does not protect the registry from every failure.
 The database, cache, image storage, {ingress} endpoint and {kube} cluster must also remain available.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
 
 This topic describes the {productnameshort}-specific choices and trade-offs.
 For {kube} control-plane and worker-node design, see the https://kubernetes.io/docs/setup/production-environment/[Kubernetes production environment documentation].
 For Rancher-managed clusters, see the link:https://documentation.suse.com/cloudnative/rancher-manager/latest/en/cluster-deployment/production-checklist/production-checklist.html[{ranchera} production installation checklist].
 
 [#pr-deployment-ha-architecture]
-=== Understanding the {hasetup}
+== Understanding the {hasetup}
 
 Most {productnameshort} application components are stateless.
 You can run multiple replicas and distribute them across worker nodes or failure domains.
@@ -30,7 +44,7 @@ The stateful parts of the deployment require separate resilience decisions:
 {productnameshort} does not deploy or manage HA for these external endpoints and services.
 
 [#pr-deployment-ha-options]
-=== Choosing a resilience model
+== Choosing a resilience model
 
 Choose a model based on the kinds of failure that the deployment must tolerate:
 
@@ -55,7 +69,7 @@ Increasing the replica count alone does not create a resilient deployment.
 For example, two replicas on the same worker node are both affected when that node fails.
 
 [#pr-deployment-ha-components]
-=== Distributing {productnameshort} components
+== Distributing {productnameshort} components
 
 The example in <<pr-ha-helm-chart-example>> sets three replicas for the portal, core, job service, and registry components, together with the corresponding `nodeSelector` and `topologySpreadConstraints` values.
 These settings are available for the {productnameshort} components in <<pr-helm-chart-override>>.
@@ -83,7 +97,7 @@ The registry stays available on the remaining replicas, but the deployment runs 
 image::private-registry-ha.png[{kube} cluster with {ingress} in {hasetup} using HA {postgresql} and HA {valkey}, width=100%]
 
 [#pr-deployment-ha-endpoint]
-=== Providing a highly available endpoint
+== Providing a highly available endpoint
 
 Use a highly available {ingress} controller or load balancer in front of the {productnameshort} services.
 The endpoint provides the redundancy; DNS only needs a stable record that resolves reliably to it, and the TLS certificate only needs to remain valid when pods or worker nodes change.
@@ -97,7 +111,7 @@ Endpoint redundancy then comes entirely from the {ingress} controller.
 Increase `nginx.replicas` only when `expose.type` is `clusterIP`, `nodePort`, or `loadBalancer`.
 
 [#pr-deployment-ha-prerequisites]
-=== Prerequisites
+== Prerequisites
 
 An HA deployment has the same base prerequisites as a standard deployment.
 For the supported {kube} versions, the required {helm} version, and the subscription requirement, see xref:pr-deployment-prerequisites[].
@@ -112,7 +126,7 @@ An HA deployment additionally requires the following:
 * {scc} ({scca}) mirroring credentials stored as a {kube} pull secret, as described in xref:pr-deployment-kube-secrets[]
 
 [#pr-deployment-ha-dependencies]
-=== Choosing resilient dependencies and storage
+== Choosing resilient dependencies and storage
 
 The following table summarizes the main dependency choices:
 
@@ -185,7 +199,7 @@ Use the sizing recommendations in xref:pr-requirements[] as a starting point.
 Increase capacity based on artifact growth, scan activity, job logs, retention, and replication traffic.
 
 [#pr-deployment-ha-cnpg]
-=== Using CloudNativePG with {productnameshort}
+== Using CloudNativePG with {productnameshort}
 
 {productnameshort} supports connecting to an external {postgresql} database.
 You can deploy https://cloudnative-pg.io/[CloudNativePG] (CNPG) to provide a Kubernetes-native, highly available {postgresql} cluster.
@@ -199,7 +213,7 @@ Using CloudNativePG for the external database provides several advantages:
 * Dedicated Kubernetes services for read-write, read-only and any-instance traffic.
 * Declarative backup, restore and upgrade operations managed through custom resources.
 
-==== Prerequisites and version selection
+=== Prerequisites and version selection
 
 Before deploying CloudNativePG, verify the following prerequisites:
 
@@ -222,7 +236,7 @@ Set environment variables for the selected versions:
 {prompt_user}export CNPG_IMAGE=dp.apps.rancher.io/containers/postgresql:<tag>
 ----
 
-==== Installing the CloudNativePG operator
+=== Installing the CloudNativePG operator
 
 Deploy the operator using {helm}:
 
@@ -251,7 +265,7 @@ Verify that the operator deployment and custom resource definitions (CRDs) are r
 {prompt_user}kubectl wait --for=condition=Established crd/clusters.postgresql.cnpg.io --timeout=5m
 ----
 
-==== Creating a PostgreSQL cluster
+=== Creating a PostgreSQL cluster
 
 Deploy a `Cluster` custom resource in the {productnameshort} namespace or in a reachable namespace.
 The following example configures a three-instance cluster with anti-affinity across nodes:
@@ -301,7 +315,7 @@ The operator automatically creates the following resources:
 * A Secret named `spr-postgres-app` containing the database credentials and connection parameters.
 * Three Services: `spr-postgres-rw` (read-write for the primary), `spr-postgres-ro` (read-only for standbys) and `spr-postgres-r` (read-only across any instance).
 
-==== Configuring {productnameshort} to use CloudNativePG
+=== Configuring {productnameshort} to use CloudNativePG
 
 Configure {productnameshort} to connect to the `spr-postgres-rw` Service and reuse the generated application Secret in `suse_registry_override.yaml`:
 
@@ -323,7 +337,7 @@ database:
 Always point `database.external.host` to the `-rw` Service.
 The `-rw` Service automatically directs traffic to the active primary pod during switchover and failover.
 
-==== Best practices and recommendations
+=== Best practices and recommendations
 
 Follow these recommendations when running CloudNativePG with {productnameshort}:
 
@@ -338,7 +352,7 @@ Follow these recommendations when running CloudNativePG with {productnameshort}:
 * *Test switchover and failover.* Run `kubectl cnpg promote spr-postgres <CLUSTER_INSTANCE> -n <PRIVATE_REGISTRY_NAMESPACE>` during testing to verify that {productnameshort} recovers cleanly from a primary change.
 * *Monitor database metrics.* Export Prometheus metrics and create alerts for replication lag, degraded instance counts and backup failures.
 
-==== Backing up and restoring with Velero
+=== Backing up and restoring with Velero
 
 When backing up {productnameshort} with Velero, manage the CloudNativePG database as an external database:
 
@@ -356,9 +370,9 @@ When backing up {productnameshort} with Velero, manage the CloudNativePG databas
 . Restore the {productnameshort} Velero backup into the namespace.
 . Verify that the generated database Secret matches the restored deployment settings before starting {productnameshort}.
 
-For more information on Velero procedures, see xref:backup-restore-velero[].
+For more information on Velero procedures, see the link:https://velero.io/docs/[Velero documentation].
 
-==== Limitations
+=== Limitations
 
 Keep the following limitations in mind:
 
@@ -369,7 +383,7 @@ Keep the following limitations in mind:
 
 
 [#pr-deployment-ha-procedure]
-=== Deploying {productnameshort} with HA
+== Deploying {productnameshort} with HA
 
 . Complete the {scca} mirroring credential and {kube} secret steps described in xref:pr-deployment-kube-secrets[].
 
@@ -398,7 +412,7 @@ Replace `<RELEASE_NAME>` with your custom release name for the {helm} chart depl
 ----
 
 [#pr-deployment-ha-operations]
-=== Performing maintenance and upgrades
+== Performing maintenance and upgrades
 
 Follow this procedure for planned maintenance, such as a node drain or a rolling upgrade:
 
@@ -420,7 +434,7 @@ This setting does not replace backups and does not protect PVCs from deletion ou
 Before placing the deployment into production, test the failure of one pod and one worker node, and test the documented recovery procedure with a non-production backup.
 
 [#pr-deployment-ha-retention]
-=== Configuring retention and garbage collection
+== Configuring retention and garbage collection
 
 Retention and garbage-collection settings are standing configuration, not steps in the maintenance procedure in <<pr-deployment-ha-operations>>.
 Set them up once, independently of any planned maintenance, and let them run on their own schedule.
@@ -431,7 +445,7 @@ Review the reclaimable storage before a production garbage-collection run and mo
 The registry upload-purging settings also remove leftover data from incomplete or interrupted image uploads (as opposed to garbage collection, which removes unreferenced but otherwise complete image data); see <<pr-helm-chart-override>> for the available `registry.upload_purging` values.
 
 [#pr-deployment-ha-monitoring]
-=== Monitoring the deployment
+== Monitoring the deployment
 
 Monitor the following conditions:
 
@@ -454,7 +468,7 @@ Create alerts for unavailable replicas, repeated pod restarts, storage capacity,
 Use `metrics.serviceMonitor.additionalLabels` when your monitoring stack requires a label to discover the `ServiceMonitor`.
 
 [#pr-deployment-ha-network]
-=== Managing network traffic
+== Managing network traffic
 
 Ensure that the worker-node and load-balancer networks provide enough bandwidth for peak image pushes, pulls, replication, and vulnerability database updates.
 Monitor network throughput and connection errors during normal and peak workloads.
@@ -477,7 +491,7 @@ Include the registry services, database, cache, object storage, Kubernetes API, 
 Verify proxy access for each component that downloads external content or connects to an external service.
 
 [#pr-deployment-ha-recovery]
-=== Planning backup and recovery
+== Planning backup and recovery
 
 HA reduces downtime during selected failures.
 It does not replace backups or protect against accidental deletion, data corruption, or loss of the entire cluster.
@@ -491,11 +505,11 @@ For a complete recovery plan:
 * Preserve the chart version, application version, Helm values, connection information, and required secret references.
 * Prepare a recovery cluster with compatible {kube} versions, `StorageClass` names, networking, and {ingress} configuration.
 
-For the detailed Velero procedure, see xref:backup-restore-velero[].
+For the detailed Velero procedure, see the link:https://velero.io/docs/[Velero documentation].
 The procedure also describes expected recovery behavior, including lost {valkey} or {redis} sessions, interrupted tasks, internal {postgresql} consistency requirements, and the need to preserve chart-generated secrets.
 
 [#pr-deployment-ha-checklist]
-=== Reviewing the deployment before production
+== Reviewing the deployment before production
 
 Confirm the following items before you rely on the deployment for production workloads:
 
@@ -506,4 +520,4 @@ Confirm the following items before you rely on the deployment for production wor
 * {postgresql} and {valkey} or {redis} have tested failover and backup procedures.
 * Image and chart storage remains available during a worker-node failure.
 * Monitoring detects unavailable replicas, dependency failures, storage exhaustion, and failed jobs.
-* A Velero backup, together with the external database and object-storage backups, has been restored successfully in a test environment. See xref:backup-restore-velero[].
+* A Velero backup, together with the external database and object-storage backups, has been restored successfully in a test environment.

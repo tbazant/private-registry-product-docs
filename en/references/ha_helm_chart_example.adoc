@@ -1,12 +1,26 @@
-include::../common/generic-attributes.adoc[]
-
 [#pr-ha-helm-chart-example]
-== Example of a {productnameshort} HA setup {helm} chart
-
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Example of a {productnameshort} HA setup {helm} chart
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
 The following example values file illustrates a starting point for a {productnameshort} HA setup.
 It uses external {postgresql} and external {valkey} or {redis} services.
 This example uses three replicas for the main services. Two replicas provide basic redundancy, but three replicas leave two instances available after one pod or node becomes unavailable.
 Three replicas also provide more capacity during planned maintenance or a rolling update.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
 
 Replicas alone do not make the deployment tolerate a node failure.
 The example therefore also sets `topologySpreadConstraints`, so that the replicas of a component are placed on different nodes, and `nodeSelector`, so that the registry components run on a dedicated worker-node pool with sufficient capacity.

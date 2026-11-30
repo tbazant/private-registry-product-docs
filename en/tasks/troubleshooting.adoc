@@ -1,11 +1,37 @@
-include::../common/generic-attributes.adoc[]
-
 [#pr-troubleshooting]
-== Troubleshooting
-
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Troubleshooting
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
 This section provides solutions to problems that you may encounter when deploying or using {productname}.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
+
+[#pr-troubleshooting-deployment]
+== Troubleshooting deployment
 
 [.qanda]
+The chart does not appear in the catalog::
+Check that the repository state is `Active`. Verify the {scca} credentials and refresh the repository.
+
+Pods show `ImagePullBackOff`::
+Check that the `suse-registry` secret exists in the release namespace and has valid credentials.
+
+The portal is not reachable::
+Check that `externalURL` and `expose.ingress.hosts.core` match the FQDN, and that the FQDN resolves to your {ingress} controller.
+
 I am encountering the `401 unauthorized` error when trying to install {productname}::
 The full version of the error message looks as follows:
 +

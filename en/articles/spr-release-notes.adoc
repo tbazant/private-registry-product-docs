@@ -1,0 +1,26 @@
+include::../common/generic-attributes.adoc[]
+= Introduction to {productname}
+
+:doctype: book
+:experimental:
+:docinfo:
+:toc: left
+
+:experimental:
+:docinfo:
+
+ifdef::env-github[]
+:imagesdir: ../images/
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+---
+{productname} is an on-premises container registry.
+It is designed for {suse} customers who need a container registry that works well with other {suse} services and products.
+
+This document provides a high-level overview of the features, capabilities and limitations of {productname}, and highlights important product updates.
+---

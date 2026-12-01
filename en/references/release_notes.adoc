@@ -1,14 +1,3 @@
-include::../common/generic-attributes.adoc[]
-
-
-[#pr-relnotes]
-== Release notes
-
-{productname} is an on-premises container registry.
-It is designed for {suse} customers who need a container registry that works well with other {suse} services and products.
-
-This document provides a high-level overview of the features, capabilities and limitations of {productname}, and highlights important product updates.
-
 
 [#pr-relnotes-121]
 === Release 1.2.1

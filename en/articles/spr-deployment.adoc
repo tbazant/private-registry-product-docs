@@ -18,9 +18,6 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-// Introduction
-include::../concepts/introduction.adoc[leveloffset=+1]
-
 // Prerequisites
 include::../references/requirements.adoc[leveloffset=+1]
 
@@ -43,7 +40,3 @@ include::../references/helm_chart_override.adoc[leveloffset=+1]
 
 [appendix]
 include::../references/ha_helm_chart_example.adoc[leveloffset=+1]
-
-[appendix]
-include::../common/common_license_gfdl1.2.adoc[]
-

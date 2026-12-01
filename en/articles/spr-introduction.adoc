@@ -1,23 +1,22 @@
-[#pr-introduction]
 include::../common/generic-attributes.adoc[]
-// overridden title?
-ifdef::override-title[]
-= {override-title}
-endif::[]
-ifndef::override-title[]
-= Introduction
-endif::[]
-// overridden abstract?
-ifdef::override-abstract[]
-{override-abstract}
-endif::[]
-ifndef::override-abstract[]
-{productname} ({productnameshort}) is an on-premises container registry designed for {suse} customers who need a secure container registry that works well with other {suse} services and products.
-endif::[]
+= Introduction to {productname}
 
-// erase the flag for future overrides
-:override-abstract!:
-:override-title!:
+:doctype: book
+:experimental:
+:docinfo:
+:toc: left
+
+:experimental:
+:docinfo:
+
+ifdef::env-github[]
+:imagesdir: ../images/
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
 
 [#pr-what-is-spr]
 == What is {productname}?
@@ -67,3 +66,8 @@ Refer to the following sources to obtain more details:
 
 * The {harbor} project homepage is at https://goharbor.io/.
 * {harbor} usage is detailed in https://goharbor.io/docs.
+
+
+[appendix]
+include::../common/common_license_gfdl1.2.adoc[]
+

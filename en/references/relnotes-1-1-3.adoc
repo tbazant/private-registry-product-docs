@@ -1,0 +1,52 @@
+[#pr-relnotes-113]
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Release 1.1.3
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
+This section describes features, changes and fixes in {productname} 1.1.3.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
+
+[#pr-relnotes-113-security-updates]
+== Security updates
+
+* Updates {harbor} 2.14.2 to 2.14.4 (link:https://github.com/goharbor/harbor/releases/tag/v2.14.4[Release Notes v2.14.4]).
+* Updates {trivy} version 0.68.2 to 0.70.0 with adapter v0.36.0 (link:https://github.com/aquasecurity/trivy/releases/tag/v0.70.0[Release Notes v0.70.0]).
+
+[#pr-relnotes-113-key-fixes]
+== Key fixes
+
+* Fixed SessionRegenerate arguments/lifetime and prevented background polling from artificially renewing session TTLs.
+* Fixes scanner application programming interface (API) issues and resolves an issue that occurs when editing distribution instances without credentials.
+* Calls the `/v2/auth/token` API to get a bearer token for the {docker} Hub adapter.
+* Bumped Go to version 1.25.9 and upgraded the OpenTelemetry SDK and go-jose packages.
+
+[#pr-relnotes-113-container-image-updates]
+== Container image updates
+
+* private-registry/harbor-core:1.1.2 ➡ private-registry/harbor-core:1.1.3
+* private-registry/harbor-exporter:1.1.2 ➡ private-registry/harbor-exporter:1.1.3
+* private-registry/harbor-jobservice:1.1.2 ➡ private-registry/harbor-jobservice:1.1.3
+* private-registry/harbor-portal:1.1.2 ➡ private-registry/harbor-portal:1.1.3
+* private-registry/harbor-registry:1.1.2 ➡ private-registry/harbor-registry:1.1.3
+* private-registry/harbor-registryctl:1.1.2 ➡ private-registry/harbor-registryctl:1.1.3
+* private-registry/harbor-trivy-adapter:1.1.2 ➡ private-registry/harbor-trivy-adapter:1.1.3
+* suse/postgres:17.9 ➡ suse/postgres:17.10
+* suse/nginx:1.21 ➡ suse/nginx:1.27
+
+[#pr-relnotes-113-upgrade-notes]
+== Upgrade notes
+
+* No breaking changes in this release.

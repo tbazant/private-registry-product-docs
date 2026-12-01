@@ -1,13 +1,10 @@
 include::../common/generic-attributes.adoc[]
-= Introduction to {productname}
+= {productname} Release Notes
 
 :doctype: book
 :experimental:
 :docinfo:
 :toc: left
-
-:experimental:
-:docinfo:
 
 ifdef::env-github[]
 :imagesdir: ../images/
@@ -24,3 +21,29 @@ It is designed for {suse} customers who need a container registry that works wel
 
 This document provides a high-level overview of the features, capabilities and limitations of {productname}, and highlights important product updates.
 ---
+
+include::../references/relnotes-1-3-0.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-2-3.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-2-2.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-2-1.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-2-0.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-1-4.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-1-3.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-1-2.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-1-1.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-1-0.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-0-2.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-0-1.adoc[leveloffset=+1]
+
+include::../references/relnotes-1-0.adoc[leveloffset=+1]

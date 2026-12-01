@@ -1,0 +1,48 @@
+[#pr-relnotes-101]
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Release 1.0.1
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
+This section describes features, changes and fixes in {productname} 1.0.1.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
+
+[#pr-relnotes-101-security-updates]
+== Security updates
+
+* CVE-2025-55198: {helm} may panic due to incorrect YAML content.
+* CVE-2025-55199: {helm} charts with specific JSON schema values can cause memory exhaustion.
+* CVE-2025-54410: Moby versions before 25.0.13, when firewall reloads, {docker} fails to re-create iptables rules isolating bridge networks. This allows any container to access all ports on any other container across different bridge networks on the same host and breaks network segmentation in multi-tenant environments (only `--internal` networks remain protected).
+* CVE-2025-29923: go-redis allows potential out of order responses when `CLIENT SETINFO` times out during connection establishment.
+* CVE-2025-54388: Moby versions 28.2.0–28.3.2 fails to re-create iptables rules after a firewall reloads. This exposes containers with localhost-published ports (e.g., 127.0.0.1:8080) to remote access via the {docker} bridge, while unpublished ports remain protected; fixed in version 28.3.3.
+* GHSA-2464-8j7c-4cjm: go-viper's map structure may leak sensitive information in logs when processing malformed data.
+* CVE-2025-8959: HashiCorp go-getter vulnerable to arbitrary read through a symlink attack.
+* CVE-2025-58058: github.com/ulikunitz/xz leaks memory when decoding a corrupted multiple LZMA archives.
+* CVE-2025-53547: {helm} chart dependency updating with malicious Chart.yaml content and symlink can lead to code execution.
+
+[#pr-relnotes-101-bugs-fixed]
+== Bugs fixed
+
+* {trivy}: the correct version is shown when calling `trivy version`.
+
+[#pr-relnotes-101-container-image-updates]
+== Container image updates
+
+* {valkey} updated from 8.0.2 ➡ 8.0.6.
+
+[#pr-relnotes-101-upgrade-notes]
+== Upgrade notes
+
+* No breaking changes in this release.

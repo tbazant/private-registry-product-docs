@@ -1,0 +1,55 @@
+[#pr-relnotes-123]
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Release 1.2.3
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
+This section describes features, changes and fixes in {productname} 1.2.3.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
+
+[#pr-relnotes-123-security-updates]
+== Security updates
+
+* Updates {harbor} from 2.15.4 to 2.15.5 (link:https://github.com/goharbor/harbor/releases/tag/v2.15.5[Release Notes v2.15.5]).
+* Updates Go modules and Photon packages to address high-severity CVEs.
+* Limits audit and manifest request bodies and enforces the actual byte limit during decompression.
+* Redacts pagination links and upload locations from rejection errors.
+
+[#pr-relnotes-123-component-updates]
+== Component updates
+
+* Updates {trivy} to version 0.76.2 and the {trivy} adapter to version 0.40.1-rc1.
+* Updates distribution to version 2.8.3-harbor.4-rc1.
+* Updates Go to version 1.27.3.
+
+[#pr-relnotes-123-key-fixes]
+== Key fixes
+
+* Restores image resource filter behavior for replication.
+* Stores normalized webhook target addresses.
+* Preserves artifact types for multi-tier accessories.
+* Ignores HTTP 401 responses when listing registry labels.
+* Compares IPv6 zone identifiers exactly in same-origin checks.
+
+[#pr-relnotes-123-container-image-updates]
+== Container image updates
+
+* private-registry/1.2/harbor-core:1.2.2 ➡ private-registry/1.2/harbor-core:1.2.3
+* private-registry/1.2/harbor-exporter:1.2.2 ➡ private-registry/1.2/harbor-exporter:1.2.3
+* private-registry/1.2/harbor-jobservice:1.2.2 ➡ private-registry/1.2/harbor-jobservice:1.2.3
+* private-registry/1.2/harbor-portal:1.2.2 ➡ private-registry/1.2/harbor-portal:1.2.3
+* private-registry/1.2/harbor-registry:1.2.2 ➡ private-registry/1.2/harbor-registry:1.2.3
+* private-registry/1.2/harbor-registryctl:1.2.2 ➡ private-registry/1.2/harbor-registryctl:1.2.3
+* private-registry/1.2/harbor-trivy-adapter:1.2.2 ➡ private-registry/1.2/harbor-trivy-adapter:1.2.3

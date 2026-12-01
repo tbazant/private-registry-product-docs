@@ -1,0 +1,60 @@
+[#pr-relnotes-122]
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Release 1.2.2
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
+This section describes features, changes and fixes in {productname} 1.2.2.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
+
+[#pr-relnotes-122-security-updates]
+== Security updates
+
+* Updates {harbor} 2.15.2 to 2.15.4 and includes the security fixes in link:https://github.com/goharbor/harbor/releases/tag/v2.15.3[Release Notes v2.15.3] and link:https://github.com/goharbor/harbor/releases/tag/v2.15.4[Release Notes v2.15.4].
+
+[#pr-relnotes-122-component-updates]
+== Component updates
+
+* Updates Go to version 1.26.7 and refreshes the base image.
+* Updates {trivy} to version 0.75.0 and the Trivy adapter to version 0.39.1.
+* Updates distribution to version 2.8.3-harbor.2.
+
+[#pr-relnotes-122-key-fixes]
+== Key fixes
+
+* Fixes push replication to AWS ECR after stricter validation of upload locations.
+* Prevents proxy-cache poisoning caused by robot-account name prefixes.
+* Makes registry host and endpoint comparisons case-insensitive.
+* Prevents garbage collection from counting missing blobs as freed storage.
+* Limits manifest uploads and audit log payloads.
+* Converts timestamp and revision fields to 64-bit integers to prevent year 2038 overflow.
+* Fixes {harbor} security issues involving path traversal, privilege escalation, immutable-tag policy bypasses and server-side request forgery.
+
+[#pr-relnotes-122-container-image-updates]
+== Container image updates
+
+* private-registry/1.2/harbor-core:1.2.1 ➡ private-registry/1.2/harbor-core:1.2.2
+* private-registry/1.2/harbor-exporter:1.2.1 ➡ private-registry/1.2/harbor-exporter:1.2.2
+* private-registry/1.2/harbor-jobservice:1.2.1 ➡ private-registry/1.2/harbor-jobservice:1.2.2
+* private-registry/1.2/harbor-portal:1.2.1 ➡ private-registry/1.2/harbor-portal:1.2.2
+* private-registry/1.2/harbor-registry:1.2.1 ➡ private-registry/1.2/harbor-registry:1.2.2
+* private-registry/1.2/harbor-registryctl:1.2.1 ➡ private-registry/1.2/harbor-registryctl:1.2.2
+* private-registry/1.2/harbor-trivy-adapter:1.2.1 ➡ private-registry/1.2/harbor-trivy-adapter:1.2.2
+
+
+[#pr-relnotes-122-upgrade-notes]
+== Upgrade notes
+
+* No breaking changes in this release.

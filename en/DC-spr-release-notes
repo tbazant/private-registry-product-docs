@@ -6,7 +6,7 @@ IMG_SRC_DIR=images
 
 # ASCIIDoc options
 ADOC_POST=yes
-ADOC_TYPE=article
+ADOC_TYPE=book
 ADOC_ATTRIBUTES=" --attribute env-daps=1"
 
 # Stylesheets

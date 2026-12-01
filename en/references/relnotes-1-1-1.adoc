@@ -1,0 +1,43 @@
+[#pr-relnotes-111]
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Release 1.1.1
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
+This section describes features, changes and fixes in {productname} 1.1.1.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
+
+[#pr-relnotes-111-security-updates]
+== Security updates
+
+* Update {harbor} 2.14.1 to 2.14.2 (link:https://github.com/goharbor/harbor/releases/tag/v2.14.2[Release Notes v2.14.2])
+* {trivy} version update 0.67.2 to 0.68.2 (link:https://github.com/aquasecurity/trivy/releases/tag/v0.68.2[Release Notes v0.68.2])
+
+[#pr-relnotes-111-container-image-updates]
+== Container image updates
+
+* private-registry/harbor-core:1.1.0 ➡ private-registry/harbor-core:1.1.1
+* private-registry/harbor-exporter:1.1.0 ➡ private-registry/harbor-exporter:1.1.1
+* private-registry/harbor-jobservice:1.1.0 ➡ private-registry/harbor-jobservice:1.1.1
+* private-registry/harbor-portal:1.1.0 ➡ private-registry/harbor-portal:1.1.1
+* private-registry/harbor-registry:1.1.0 ➡ private-registry/harbor-registry:1.1.1
+* private-registry/harbor-registryctl:1.1.0 ➡ private-registry/harbor-registryctl:1.1.1
+* private-registry/harbor-trivy-adapter:1.1.0 ➡ private-registry/harbor-trivy-adapter:1.1.1
+
+
+[#pr-relnotes-111-upgrade-notes]
+== Upgrade notes
+
+No breaking changes in this release.

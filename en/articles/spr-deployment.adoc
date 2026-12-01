@@ -6,9 +6,6 @@ include::../common/generic-attributes.adoc[]
 :docinfo:
 :toc: left
 
-:experimental:
-:docinfo:
-
 ifdef::env-github[]
 :imagesdir: ../images/
 :tip-caption: :bulb:
@@ -17,6 +14,10 @@ ifdef::env-github[]
 :caution-caption: :fire:
 :warning-caption: :warning:
 endif::[]
+
+[abstract]
+This document provides prerequisites and instructions for deploying {productname}, including installation via the {rancher} UI or command-line {helm} chart, air-gapped environments and high-availability (HA) topologies.
+
 
 // Prerequisites
 include::../references/requirements.adoc[leveloffset=+1]

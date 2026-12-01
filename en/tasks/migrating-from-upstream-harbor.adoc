@@ -1,14 +1,29 @@
-include::../common/generic-attributes.adoc[]
-
 [#migrating-from-harbor]
-== Migrating data from upstream {harbor} to {productname}
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Migrating data from upstream {harbor} to {productname}
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
+{productname} ({productnameshort}) is derived from {harbor} and shares the same {postgresql} database schema and registry blob storage layout.
+This means that data from an existing {harbor} installation, including projects, users, repositories, artifacts, policies, and image or chart blobs, can be migrated to {productnameshort} using a database dump and restore along with a copy of the registry blob storage.
+endif::[]
 
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
 
 [#migrating-from-harbor-overview]
-=== Overview
+== Overview
 
-{productname} ({productnameshort}) is derived from {harbor} and shares the same {postgresql} database schema and registry blob storage layout.
-This means that data from an existing {harbor} installation, including projects, users, repositories, artifacts, policies, and image or chart blobs, can be migrated to {productnameshort} using a database dump and restore along with a copy of the registry blob storage. This avoids the need to re-push every artifact manually.
+This avoids the need to re-push every artifact manually.
 
 This guide covers migrating:
 
@@ -18,7 +33,7 @@ This guide covers migrating:
 It does not cover the migration of the configuration of {harbor} itself, such as authentication backends, replication endpoints, and quotas. Review your existing {harbor} {helm} values and reapply the relevant settings to your {productnameshort} installation separately.
 
 [#migrating-from-harbor-prerequisites]
-=== Prerequisites
+== Prerequisites
 
 * `kubectl` access to a separate namespace for each installation. Each namespace must contain only one {harbor} or {productnameshort} release. The commands use component labels and are not safe when multiple releases share a namespace.
 * Enough local or otherwise accessible disk space to hold the database dump and the registry blob archive. Size the blob archive against the actual storage usage of your {harbor} registry.
@@ -45,7 +60,7 @@ Take a full backup or storage snapshot of both the source {harbor} and destinati
 ====
 
 [#migrating-from-harbor-migration-overview]
-=== Migration overview
+== Migration overview
 
 * xref:pro-migrating-from-harbor-export[]
 * xref:pro-migrating-from-harbor-decommission[]
@@ -54,7 +69,7 @@ Take a full backup or storage snapshot of both the source {harbor} and destinati
 * xref:pro-migrating-from-harbor-verify[]
 
 [#pro-migrating-from-harbor-export]
-=== Step 1: Export data from {harbor}
+== Step 1: Export data from {harbor}
 
 Set variables for your environment:
 
@@ -75,7 +90,7 @@ SRC_TRIVY_REPLICAS=$(kubectl -n "$SRC_NAMESPACE" get statefulset -l component=tr
 {prompt_user}[ "$SRC_HARBOR_VERSION" = "2.15.2" ] || { echo "ERROR: upgrade the source Harbor to 2.15.2 before exporting"; exit 1; }
 ----
 
-Before starting the export, stop or postpone garbage collection, replication, and vulnerability scans. Read-only mode does not stop these operations, and scaling down their workers can interrupt jobs that are in progress.
+Before starting the export, stop or postpone garbage collection, replication and vulnerability scans. Read-only mode does not stop these operations, and scaling down their workers can interrupt jobs that are in progress.
 
 Put {harbor} into read-only mode so no new writes land during the export:
 
@@ -132,14 +147,14 @@ Confirm both exports are non-empty before continuing:
 Keep `$EXPORT_PATH` until the migration is verified in xref:pro-migrating-from-harbor-verify[]. Do not delete it after retaining {harbor} for rollback.
 
 [#pro-migrating-from-harbor-decommission]
-=== Step 2: Retain the source {harbor} for rollback
+== Step 2: Retain the source {harbor} for rollback
 
 Once you have confirmed that the above export files are present and not empty, keep the source {harbor} deployment available until the migrated {productname} instance is running correctly with the restored data. If something goes wrong during verification, you can restore the old registry from the export instead of losing access to the source data. You can keep the source deployment scaled down or read-only as long as you are not ready to remove it completely. Just make sure that it is not accepting any writes that the migrated instance will not see.
 
 [#pro-migrating-from-harbor-prepare-spr]
-=== Step 3: Install or prepare {productname}
+== Step 3: Install or prepare {productname}
 
-Install {productnameshort} following the standard installation procedure described in xref:pr-deployment[]. Two choices matter specifically for a smooth migration:
+Install {productnameshort} following the standard installation procedure described in the {productname} Deployment guide. Two choices matter specifically for a smooth migration:
 
 External hostname::
 Configure {productnameshort} with the same external URL or hostname the source {harbor} used. This keeps client endpoints and pull-secret references consistent after the cutover. The fresh installation's generated secrets are not restored by this procedure, so regenerate robot account credentials after the migration and update clients that use them.
@@ -150,7 +165,7 @@ Provision enough storage for the restored registry blobs plus headroom for futur
 Do not seed {productnameshort} with production traffic yet, because the restore in the next step overwrites its database and registry storage. The fresh installation's core secret and token certificate authority are also not restored. Regenerate robot account credentials after the restore.
 
 [#pro-migrating-from-harbor-restore]
-=== Step 4: Restore the data into {productnameshort}
+== Step 4: Restore the data into {productnameshort}
 
 Set variables for the destination:
 
@@ -179,7 +194,7 @@ Scale down the components that write to or read from the database, but leave `re
 ----
 
 [#migrating-from-harbor-restore-database]
-==== Restore the database
+=== Restore the database
 
 [source,bash,subs="+attributes"]
 ----
@@ -192,7 +207,7 @@ Scale down the components that write to or read from the database, but leave `re
 ----
 
 [#migrating-from-harbor-restore-blobs]
-==== Restore the registry blobs
+=== Restore the registry blobs
 
 [IMPORTANT]
 ====
@@ -254,7 +269,7 @@ Restart the registry deployment so it picks up the restored files with a clean p
 ----
 
 [#pro-migrating-from-harbor-restore-bring-up]
-==== Bring the rest of {productnameshort} back up
+=== Bring the rest of {productnameshort} back up
 
 [source,bash,subs="+attributes"]
 ----
@@ -269,7 +284,7 @@ Restart the registry deployment so it picks up the restored files with a clean p
 ----
 
 [#pro-migrating-from-harbor-verify]
-=== Step 5: Verify the migration
+== Step 5: Verify the migration
 
 Check {productnameshort}'s health endpoint:
 
@@ -304,7 +319,7 @@ API checks only confirm the database rows migrated. To confirm the blob data its
 A successful pull with the expected digest is the strongest confirmation that the migration succeeded end-to-end.
 
 [#pro-migrating-from-harbor-rollback]
-=== Rollback
+== Rollback
 
 If verification fails, do not discard the {harbor} export. Before directing clients back to the source, disable read-only mode and restore the source worker counts saved in Step 1:
 

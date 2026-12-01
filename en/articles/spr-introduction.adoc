@@ -6,9 +6,6 @@ include::../common/generic-attributes.adoc[]
 :docinfo:
 :toc: left
 
-:experimental:
-:docinfo:
-
 ifdef::env-github[]
 :imagesdir: ../images/
 :tip-caption: :bulb:
@@ -17,6 +14,11 @@ ifdef::env-github[]
 :caution-caption: :fire:
 :warning-caption: :warning:
 endif::[]
+
+[abstract]
+This document introduces {productname} ({productnameshort}), an on-premises container registry based on the {harbor} project.
+It outlines key benefits, architecture components, and available configuration options.
+
 
 [#pr-what-is-spr]
 == What is {productname}?

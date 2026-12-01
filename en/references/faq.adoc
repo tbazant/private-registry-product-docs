@@ -1,11 +1,27 @@
-include::../common/generic-attributes.adoc[]
-
 [#pr-faq]
-== Frequently asked questions
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Frequently asked questions
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
+This section answers common questions about {productname} architecture, features, deployment, security and integration with {suse} products.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
 
 
 [#product-overview-and-differentiators]
-=== Product overview and differentiators
+== Product overview and differentiators
 
 [.qanda]
 What kind of subscription do customers need for {productname}?::
@@ -25,7 +41,7 @@ Do customers have to buy the same number of add-on {productname} subscriptions a
 Yes, just like other add-ons such as {suse} Security. An additional advantage of the {productname} subscription model is that it allows customers to run as many deployments as they need.
 
 [#relationship-with-upstream-harbor]
-=== Relationship with upstream {harbor}
+== Relationship with upstream {harbor}
 
 [.qanda]
 How does the release cycle align with upstream {harbor}?::
@@ -34,10 +50,10 @@ The release cycle of {productname} is independent of the release cycle of upstre
 When releasing new versions of {productname}, {suse} aims to include the latest version of the upstream {harbor} project that meets {suse} quality assurance and maintenance requirements.
 
 Will you publish migration considerations for customers running {harbor} from other sources?::
-Yes. Migration instructions are available in xref:migrating-from-harbor[].
+Yes. Migration instructions are available in the {productname} Administration guide.
 
 [#deployment-and-installation]
-=== Deployment and installation
+== Deployment and installation
 
 [.qanda]
 Do you support installing {productname} via {compose}?::
@@ -51,7 +67,7 @@ For HA, do not deploy {productname} on the {ranchera} Management cluster to avoi
 +
 You can deploy {productname} on a dedicated cluster, or on one or more of your application clusters.
 +
-For instructions, see xref:pr-deployment-ha[]. Note that you must provide your own HA components for the Postgres database, {valkey} or Redis server, and {ingress} controller. These components are not deployed by the {productname} {helm} chart and are not supported by {suse}.
+For instructions, see the {productname} Deployment guide. Note that you must provide your own HA components for the Postgres database, {valkey} or Redis server, and {ingress} controller. These components are not deployed by the {productname} {helm} chart and are not supported by {suse}.
 
 // Will there be guidance for Edge deployments?::
 // TBD.
@@ -63,7 +79,7 @@ Do you ship a {kube} operator?::
 {productname} does not ship with a dedicated operator. It is installed and managed using its {helm} chart, which can be integrated with GitOps. {suse} continues to evaluate operator-based management for future releases.
 
 [#security-scanning-and-signing]
-=== Security, scanning and signing
+== Security, scanning and signing
 
 [.qanda]
 Do you integrate any signing tool within {productname}?::
@@ -105,7 +121,7 @@ cosign verify --key container-key.pem registry.suse.com/private-registry/harbor-
 ----
 
 [#replication-and-sync]
-=== Replication and sync
+== Replication and sync
 
 [.qanda]
 Can I use a robot account to synchronize users between {productname} instances?::
@@ -118,7 +134,7 @@ Protect Terraform state and password inputs. Where supported by your provider ve
 
 Can I use {sappco} through a proxy-cache project now?::
 Yes. Configure an upstream service account and a private proxy-cache project, then use a robot account for client access.
-See xref:robot-accounts-application-collection[].
+For details, see the {productname} Administration guide on automating proxy-cache access.
 +
 Proxy caching retrieves requested artifacts on demand; it does not synchronize the full catalog or require the planned synchronization plug-in.
 
@@ -129,7 +145,7 @@ Does {productname} offer multi-site replication?::
 Yes. {productname} supports multi-site, policy-based image replication (pull and push). You can synchronize images across multiple {productname} deployments while keeping each registry independent.
 
 [#features-and-integration-with-ranchera]
-=== Features and integration with {ranchera}
+== Features and integration with {ranchera}
 
 [.qanda]
 Is there a plan to integrate the Registry within {ranchera} using an Extension?::
@@ -139,7 +155,7 @@ Will {suse} add the Registry to the Training Catalog?::
 This is not yet planned. If you are interested in training material, contact {suse} to discuss possibilities with the Training team.
 
 [#support-and-documentation]
-=== Support and documentation
+== Support and documentation
 
 [.qanda]
 Is there a support policy for {productname}?::
@@ -148,4 +164,4 @@ Yes. The support policy of {productname} is the same as any other {ranchera} Pri
 If the {productname} documentation lacks information, can I refer to the official {harbor} documentation?::
 Yes. Since {productname} is based on {harbor}, the official {harbor} documentation is a useful resource. For features specific to the {suse} version, refer to the {productname} documentation.
 +
-The xref:pr-relnotes[] specify which upstream {harbor} version corresponds to your {productname} version.
+The {productname} Release notes specify which upstream {harbor} version corresponds to your {productname} version.

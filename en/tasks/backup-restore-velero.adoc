@@ -1,14 +1,28 @@
-include::../common/generic-attributes.adoc[]
-
 [#backup-restore-velero]
-== Backing up and restoring with Velero
-
-https://docs.apps.rancher.io/reference-guides/velero[Velero] provides a framework for backing up and restoring {productname} deployments on supported {kube} clusters.
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Backing up and restoring with Velero
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
+link:https://docs.apps.rancher.io/reference-guides/velero[Velero] provides a framework for backing up and restoring {productname} deployments on supported {kube} clusters.
 It captures the {kube} API objects of the registry and the data in the persistent volumes that the registry uses.
 This approach protects the registry configuration and the container images stored in the cluster against accidental deletion or cluster failure.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
 
 [#pr-velero-before-you-start]
-=== Before you start
+== Before you start
 
 Velero protects {productnameshort} by backing up {kube} resources and persistent data.
 In most cases, it is the recommended backup method for registry deployments on {kube}.
@@ -29,7 +43,7 @@ Velero stores backups in an object store, and it does not provide a PVC-backed o
 ====
 
 [#pr-velero-prerequisites]
-=== Prerequisites
+== Prerequisites
 
 Before starting the backup process, make sure you have the following:
 
@@ -42,7 +56,7 @@ Before starting the backup process, make sure you have the following:
 * A recovery cluster that provides the same `StorageClass` names as the source cluster, so that the restored PVCs can bind.
 
 [#pr-velero-storage]
-=== Recommended storage configuration
+== Recommended storage configuration
 
 For production environments and full disaster recovery, use a storage backend that is independent from the primary cluster.
 This keeps backups available even if the cluster is lost or the registry namespace is deleted.
@@ -57,7 +71,7 @@ Supported backup backends include:
 For the complete supported-provider list, see the https://velero.io/docs/main/supported-providers/[Velero supported providers] page.
 
 [#pr-velero-expectations]
-=== What to expect after a restore
+== What to expect after a restore
 
 A successful backup does not preserve every runtime state.
 After a restore, expect the following:
@@ -68,10 +82,10 @@ After a restore, expect the following:
 * *Crash consistency:* Velero volume snapshots are crash-consistent. This protects the storage state after a crash, but it does not guarantee that the database transactions are complete. For a production deployment with an internal {postgresql} database, also create an application-consistent database dump.
 
 [#pr-velero-backup]
-=== Backing up {productnameshort}
+== Backing up {productnameshort}
 
 [#pr-velero-backup-prepare]
-==== Step 1: Preparing the registry
+=== Step 1: Preparing the registry
 
 Before you create a backup, record the information that you need for a later restore.
 Then stop the tasks that could change registry data while the backup runs.
@@ -111,7 +125,7 @@ Protect the Fleet management configuration separately from the {productnameshort
 . Stop or postpone image pushes, chart pushes, garbage collection, replication, and security scans.
 
 [#pr-velero-backup-exclude-redis]
-==== Step 2: Excluding {redis}
+=== Step 2: Excluding {redis}
 
 {redis} is not part of the backup target because it mainly contains user session and cache data.
 Exclude it from the backup so that the restored environment does not contain stale session state.
@@ -147,7 +161,7 @@ When only the pod, the PVC, and the PV are excluded, the StatefulSet is restored
 ====
 
 [#pr-velero-backup-create]
-==== Step 3: Creating the backup
+=== Step 3: Creating the backup
 
 Use the backup method that matches your storage platform.
 Replace `<BACKUP_NAME>` with a name for the backup and `<RETENTION_DURATION>` with the retention period, for example, `720h`.
@@ -194,7 +208,7 @@ It requires a CSI driver with snapshot support and a `VolumeSnapshotClass` that 
 ----
 
 [#pr-velero-backup-verify]
-==== Step 4: Verifying the backup
+=== Step 4: Verifying the backup
 
 A backup is not complete until you verify that the expected resources and volumes are included.
 
@@ -216,7 +230,7 @@ A backup is not complete until you verify that the expected resources and volume
 . Disable *Repository Read Only* after the backup completes successfully.
 
 [#pr-velero-schedule]
-=== Automating backups
+== Automating backups
 
 You can automate {productnameshort} backups with Velero schedules.
 A schedule creates periodic backups based on a standard cron expression, which provides consistent recovery points without manual intervention.
@@ -255,7 +269,7 @@ If you back up with CSI snapshots, replace `--default-volumes-to-fs-backup` with
 ----
 
 [#pr-velero-restore]
-=== Restoring {productnameshort}
+== Restoring {productnameshort}
 
 If Fleet manages the deployment, read xref:pr-velero-restore-fleet[] before restoring.
 The {productnameshort} namespace backup does not restore the Fleet management configuration.
@@ -281,7 +295,7 @@ configs:
 ====
 
 [#pr-velero-restore-internal-db]
-==== Restoring a deployment with an internal {postgresql} database
+=== Restoring a deployment with an internal {postgresql} database
 
 Use this procedure when {postgresql} runs inside the {kube} cluster.
 Velero recreates the namespace, the workloads, the PVCs, the secrets, and the {helm} release secret.
@@ -352,7 +366,7 @@ They are not required for the restore itself.
 ====
 
 [#pr-velero-restore-external-db]
-==== Restoring a deployment with an external {postgresql} database
+=== Restoring a deployment with an external {postgresql} database
 
 Use this procedure when your database and object storage are managed outside of the {kube} cluster.
 
@@ -378,7 +392,7 @@ Use this procedure when your database and object storage are managed outside of 
 . Perform the checks in xref:pr-velero-verification[].
 
 [#pr-velero-restore-fleet]
-==== Restoring a Fleet-managed deployment
+=== Restoring a Fleet-managed deployment
 
 Fleet manages the desired deployment, while Velero restores the registry resources and volume data.
 Coordinate both tools during recovery to prevent Fleet from creating empty claims before Velero restores the data.
@@ -429,7 +443,7 @@ Do not replace the chart-generated secrets with newly generated secrets.
 If the chart is hosted on an authenticated OCI registry, such as `registry.suse.com`, also restore the `helmSecretName` credential that the `GitRepo` uses to pull the chart.
 This credential is separate from the {productnameshort} image-pull secret.
 Create or restore the credential in the namespace of the `GitRepo`, not only in the {productnameshort} namespace.
-See xref:pr-install-rancher-repository[] for the equivalent credential used when installing through the {ranchera} UI.
+See the {productname} Deployment guide for the equivalent credential used when installing through the {ranchera} UI.
 ====
 . Remove `paused: true` or set `paused: false` in the `fleet.yaml` configuration.
 Commit and push the change to the Fleet Git source.
@@ -459,7 +473,7 @@ Select the documentation for your Velero version before using this method.
 ====
 
 [#pr-velero-verification]
-=== Verification and troubleshooting
+== Verification and troubleshooting
 
 After the restore, validate that the registry is fully operational.
 

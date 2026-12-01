@@ -1,0 +1,25 @@
+<!-- History -->
+<revhistory xml:id="rh-article-spr-troubleshooting">
+  <revision><date>2026-12-01</date>
+    <revdescription>
+      <para>
+        Initial modular release of the {productname} troubleshooting guide and FAQ
+      </para>
+    </revdescription>
+  </revision>
+</revhistory>
+<meta name="maintainer" content="tbazant@suse.com" its:translate="no" xmlns:its="http://www.w3.org/2005/11/its"/>
+<meta name="updated" content="2026-12-01" its:translate="no" xmlns:its="http://www.w3.org/2005/11/its"/>
+<meta name="architecture"><phrase>{x86-64}</phrase><phrase>{power}</phrase></meta>
+<meta name="productname" its:translate="no" xmlns:its="http://www.w3.org/2005/11/its"><productname>{productname}</productname>
+</meta>
+<!-- Series -->
+<meta name="series" its:translate="no" xmlns:its="http://www.w3.org/2005/11/its">Products &amp; Solutions</meta>
+<!-- Task -->
+<meta name="task" its:translate="no" xmlns:its="http://www.w3.org/2005/11/its"><phrase>Troubleshooting</phrase></meta>
+<meta name="category"><phrase>Systems Management</phrase></meta>
+<!-- Social Media -->
+<meta name="title" its:translate="yes" xmlns:its="http://www.w3.org/2005/11/its">{productname} Troubleshooting and FAQ</meta>
+<meta name="social-descr" its:translate="yes" xmlns:its="http://www.w3.org/2005/11/its">Troubleshooting guidance and FAQ for {productname}</meta>
+<!-- Search -->
+<meta name="description" its:translate="yes" xmlns:its="http://www.w3.org/2005/11/its">Find answers to frequently asked questions and troubleshooting procedures for {productname}.</meta>

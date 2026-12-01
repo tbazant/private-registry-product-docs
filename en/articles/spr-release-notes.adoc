@@ -15,12 +15,10 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
----
+[abstract]
 {productname} is an on-premises container registry.
 It is designed for {suse} customers who need a container registry that works well with other {suse} services and products.
-
 This document provides a high-level overview of the features, capabilities and limitations of {productname}, and highlights important product updates.
----
 
 include::../references/relnotes-1-3-0.adoc[leveloffset=+1]
 

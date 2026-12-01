@@ -1,14 +1,27 @@
-include::../common/generic-attributes.adoc[]
-
 [#pr-configure-rancher-oidc]
-== Configure {ranchera} as an OIDC Identity Provider
-
-
+include::../common/generic-attributes.adoc[]
+// overridden title?
+ifdef::override-title[]
+= {override-title}
+endif::[]
+ifndef::override-title[]
+= Configure {ranchera} as an OIDC Identity Provider
+endif::[]
+// overridden abstract?
+ifdef::override-abstract[]
+{override-abstract}
+endif::[]
+ifndef::override-abstract[]
 This guide explains how to configure {ranchera} to act as an OIDC Identity Provider, allowing users to authenticate into external applications such as {productname} using their {ranchera} credentials.
+endif::[]
+
+// erase the flag for future overrides
+:override-abstract!:
+:override-title!:
 
 
 [#pr-configure-rancher-oidc-enable-flag]
-=== Step 1: Enable the oidc-provider feature flag
+== Step 1: Enable the oidc-provider feature flag
 
 . Log in to the {ranchera} UI as an administrator.
 . Click the three-line menu (☰) in the upper left and go to menu:Global Settings[Feature Flags].
@@ -18,7 +31,7 @@ image::activate-oidc-rancher.png[Configure {ranchera} as an OIDC Identity Provid
 
 
 [#pr-configure-rancher-oidc-create-client]
-=== Step 2: Create an OIDCClient resource
+== Step 2: Create an OIDCClient resource
 
 {ranchera} uses an `OIDCClient` Custom Resource to register downstream applications.
 
@@ -46,7 +59,7 @@ spec:
 ----
 
 [#pr-configure-rancher-oidc-retrieve-credentials]
-=== Step 3: Retrieve the Client ID and Secret
+== Step 3: Retrieve the Client ID and Secret
 
 Once the resource is created, {ranchera} automatically populates the `clientID` and provisions a {kube} Secret containing the `clientSecret`.
 
@@ -67,7 +80,7 @@ Once the resource is created, {ranchera} automatically populates the `clientID` 
 ----
 
 [#pr-configure-rancher-oidc-configure-spr]
-=== Step 4: Configure {productname}
+== Step 4: Configure {productname}
 
 You can configure {productname} to use {ranchera} as its OIDC provider by passing the values via {helm}.
 Use the `core.configureUserSettings` block in your `values-oidc.yaml` configuration.

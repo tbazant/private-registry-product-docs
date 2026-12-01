@@ -7,6 +7,7 @@ endif::[]
 ifndef::override-title[]
 = Troubleshooting
 endif::[]
+---
 // overridden abstract?
 ifdef::override-abstract[]
 {override-abstract}
@@ -14,7 +15,7 @@ endif::[]
 ifndef::override-abstract[]
 This section provides solutions to problems that you may encounter when deploying or using {productname}.
 endif::[]
-
+---
 // erase the flag for future overrides
 :override-abstract!:
 :override-title!:
@@ -49,4 +50,4 @@ To install and use {productname}, you need the following:
 * A qualifying subscription that includes this product, such as a {ranchera} Suite subscription or a {productname} Add-on subscription.
   If you do not have a qualifying subscription, contact your {suse} representative.
 * Log in to {sregistry} with {helm} using the {scca} mirroring credentials of the {scca} organization which holds the subscription.
-  Refer to xref:pr-deployment-kube-secrets[] for more details.
+  Refer to the {productname} Deployment guide for more details.

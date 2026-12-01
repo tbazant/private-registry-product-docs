@@ -1,0 +1,31 @@
+include::../common/generic-attributes.adoc[]
+= {productname} Administration
+
+:doctype: book
+:experimental:
+:docinfo:
+:toc: left
+
+ifdef::env-github[]
+:imagesdir: ../images/
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+[abstract]
+This document describes administration and operational tasks for {productname}, including configuring {ranchera} OIDC authentication, automating access to proxy-cache projects, backing up and restoring with Velero, and migrating data from upstream {harbor}.
+
+// Rancher OIDC
+include::../tasks/configure-rancher-oidc.adoc[leveloffset=+1]
+
+// Robot accounts and Application Collection
+include::../tasks/robot-accounts-application-collection.adoc[leveloffset=+1]
+
+// Backup and restore with Velero
+include::../tasks/backup-restore-velero.adoc[leveloffset=+1]
+
+// Migrating from upstream Harbor
+include::../tasks/migrating-from-upstream-harbor.adoc[leveloffset=+1]

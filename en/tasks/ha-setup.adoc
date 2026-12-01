@@ -16,6 +16,7 @@ You can use {helm} to deploy the highly available (HA) {productnameshort} on a {
 An HA deployment reduces interruptions when a pod or worker node becomes unavailable.
 It does not protect the registry from every failure.
 The database, cache, image storage, {ingress} endpoint and {kube} cluster must also remain available.
+endif::[]
 
 This topic describes the {productnameshort}-specific choices and trade-offs.
 For {kube} control-plane and worker-node design, see the https://kubernetes.io/docs/setup/production-environment/[Kubernetes production environment documentation].
